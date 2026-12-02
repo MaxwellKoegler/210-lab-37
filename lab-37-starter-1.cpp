@@ -1,4 +1,4 @@
-//Maxwell Koegler | COMSC 210 | LAB 37
+//Maxwell Koegler | COMSC 210 | LAB 38
 
 #include <iostream>
 #include <fstream>
@@ -29,6 +29,12 @@ int main() {
       hash_table[gen_hash_index(c)].push_back(c);
     }
 
+    int o = 0;
+    while (true) {
+      cout << "1. Print first 100 \n 2. Search \n 3. Add \n 4. Remove \n 5. Modify \n 6. Exit \n Choice: ";
+      cin >> o;
+
+      if (o==1) {
     int n=0;
     for (auto p : hash_table) {
       if (n>=100) {
@@ -42,6 +48,8 @@ int main() {
         }
       cout << endl;
       n++;
+    }
+      }
     }
 
     return 0;
