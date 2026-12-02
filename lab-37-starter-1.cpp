@@ -1,6 +1,15 @@
+//Maxwell Koegler | COMSC 210 | LAB 37
+
 #include <iostream>
 using namespace std;
 
+int sum_ascii(string s) {
+  int t=0;
+    for (int i=0;i<s.size();i++) {
+        t+=(int) s[i];
+    }
+  return t;
+}
 
 int main() {
     char a = 'A';
@@ -10,6 +19,7 @@ int main() {
     cout << b << endl;
     cout << (char) b << endl;
     
+    cout << sum_ascii("AB") << endl;
 
     return 0;
 }
