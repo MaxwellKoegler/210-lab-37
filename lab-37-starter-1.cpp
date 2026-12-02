@@ -124,6 +124,9 @@ int main() {
           cout << k << " not found" << endl;
         }
       }
+      else if (o==6) {
+        break;
+      }
     }
 
     return 0;
