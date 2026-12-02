@@ -77,6 +77,29 @@ int main() {
         hash_table[gen_hash_index(k)].push_back(k);
         cout << k << " added" << endl;
       }
+      else if (o==4) {
+        string k;
+        cout << "key: ";
+        cin >> k;
+
+        int i=gen_hash_index(k);
+        int sz = 0;
+
+        if (hash_table.count(i)) {
+          sz=hash_table[i].size();
+          hash_table[i].remove(k);
+          sz-=hash_table[i].size();
+
+        }
+
+        if (sz>0) {
+          cout << k << " removed" << endl;
+        } else {
+          cout << k << " not found" << endl;
+
+        }
+        
+      }
     }
 
     return 0;
