@@ -100,6 +100,30 @@ int main() {
         }
         
       }
+      else if (o==5) {
+        string k, nk;
+        cout << "old key: ";
+        cin >> k;
+        cout << "new key: ";
+        cin >> nk;
+
+        int i=gen_hash_index(k);
+        int sz = 0;
+
+        if (hash_table.count(i)) {
+
+          sz=hash_table[i].size();
+          hash_table[i].remove(k);
+          sz-=hash_table[i].size();
+        }
+
+        if (sz>0) {
+          hash_table[gen_hash_index(nk)].push_back(nk);
+          cout << k << " changed to " << nk << endl;
+        } else {
+          cout << k << " not found" << endl;
+        }
+      }
     }
 
     return 0;
