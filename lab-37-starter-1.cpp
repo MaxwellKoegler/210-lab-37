@@ -1,6 +1,7 @@
 //Maxwell Koegler | COMSC 210 | LAB 37
 
 #include <iostream>
+#include <fstream>
 using namespace std;
 
 int sum_ascii(string s) {
@@ -20,6 +21,14 @@ int main() {
     cout << (char) b << endl;
     
     cout << sum_ascii("AB") << endl;
+
+    ifstream f("lab-37-data-3.txt");
+    string c;
+    long long g=0;
+    while (f>>c) {
+      g+= sum_ascii(c);
+    }
+    cout << g << endl;
 
     return 0;
 }
