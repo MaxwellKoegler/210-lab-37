@@ -70,6 +70,13 @@ int main() {
           cout << k << " not found" << endl;
         }
       }
+      else if (o==3) {
+        string k;
+        cout << "key: ";
+        cin >> k;
+        hash_table[gen_hash_index(k)].push_back(k);
+        cout << k << " added" << endl;
+      }
     }
 
     return 0;
