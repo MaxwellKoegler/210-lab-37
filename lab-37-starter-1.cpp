@@ -2,9 +2,11 @@
 
 #include <iostream>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
-int sum_ascii(string s) {
+int gen_hash_index(string s) {
   int t=0;
     for (int i=0;i<s.size();i++) {
         t+=(int) s[i];
@@ -20,15 +22,27 @@ int main() {
     cout << b << endl;
     cout << (char) b << endl;
     
-    cout << sum_ascii("AB") << endl;
-
+    map<int, list<string>> hash_table;
     ifstream f("lab-37-data-3.txt");
     string c;
-    long long g=0;
     while (f>>c) {
-      g+= sum_ascii(c);
+      hash_table[gen_hash_index(c)].push_back(c);
     }
-    cout << g << endl;
+
+    int n=0;
+    for (auto p : hash_table) {
+      if (n>=100) {
+        break;
+      }
+
+      cout << p.first << ": ";
+      
+        for (string x : p.second) {
+          cout << x << " ";
+        }
+      cout << endl;
+      n++;
+    }
 
     return 0;
 }
