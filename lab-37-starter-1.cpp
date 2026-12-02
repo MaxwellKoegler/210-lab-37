@@ -50,6 +50,26 @@ int main() {
       n++;
     }
       }
+      else if (o==2) {
+        string k;
+        cout << "key: ";
+        cin >> k;
+        int i=gen_hash_index(k);
+        bool fd=false;
+        if (hash_table.count(i)) {
+          for (string x : hash_table[i]) {
+            if (x==k) {
+              fd=true;
+            }
+          }
+        }
+        if (fd) {
+          cout << k << " found at i " << i << endl;
+        }
+        else {
+          cout << k << " not found" << endl;
+        }
+      }
     }
 
     return 0;
